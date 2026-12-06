@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة التحكم — مجلة العروض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/magazine.css">
+<link rel="stylesheet" href="/css/admin.css">
+<style id="font-face"></style>
+</head>
+<body class="admin">
+
+<!-- login -->
+<section id="login-view" class="login" hidden>
+  <form id="login-form" class="login-card">
+    <img src="/img/logo.png" alt="" class="login-logo" id="login-logo">
+    <h1>لوحة تحكم مجلة العروض</h1>
+    <label for="password">كلمة السر</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <p class="error" id="login-error" role="alert"></p>
+    <button class="btn primary" type="submit">دخول</button>
+  </form>
+</section>
+
+<!-- app -->
+<div id="app-view" class="app" hidden>
+  <aside class="side">
+    <div class="brand"><img id="side-logo" src="/img/logo.png" alt=""><span id="side-name">مجلة العروض</span></div>
+    <nav class="tabs" role="tablist" aria-label="أقسام لوحة التحكم">
+      <button role="tab" data-tab="home" aria-selected="true">الرئيسية</button>
+      <button role="tab" data-tab="products">المنتجات</button>
+      <button role="tab" data-tab="sections">أقسام المجلة</button>
+      <button role="tab" data-tab="settings">إعدادات المجلة</button>
+      <button role="tab" data-tab="preview">معاينة الصفحات</button>
+    </nav>
+    <div class="side-foot">
+      <a class="btn ghost" href="/" target="_blank" rel="noopener">فتح المجلة ↗</a>
+      <button class="btn ghost" id="logout" type="button">تسجيل الخروج</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- home -->
+    <section data-panel="home">
+      <header class="page-head"><h1>الرئيسية</h1><button class="btn primary" type="button" data-action="new-product">+ إضافة منتج للعروض</button></header>
+      <div class="stats" id="stats"></div>
+      <div class="grid2">
+        <div class="card"><h2>آخر المنتجات المعدّلة</h2><ul class="mini-list" id="recent"></ul></div>
+        <div class="card"><h2>رابط المجلة</h2>
+          <p class="muted">المجلة بتتحدث لوحدها أول ما تحفظ أي تعديل. شارك الرابط ده مع العملاء:</p>
+          <div class="copy-row"><input id="public-url" readonly aria-label="رابط المجلة"><button class="btn" type="button" id="copy-url">نسخ</button></div>
+          <div id="home-qr" class="home-qr"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- products -->
+    <section data-panel="products" hidden>
+      <header class="page-head"><h1>المنتجات</h1><div class="head-actions"><button class="btn" type="button" data-action="import">استيراد أصناف المخزون (Excel)</button><button class="btn primary" type="button" data-action="new-product">+ إضافة منتج</button></div></header>
+      <div class="toolbar">
+        <input type="search" id="q" placeholder="ابحث باسم المنتج…" aria-label="بحث">
+        <select id="filter-section" aria-label="تصفية بالقسم"></select>
+        <select id="filter-mag" aria-label="تصفية بالحالة">
+          <option value="">الكل</option><option value="1">في المجلة</option><option value="0">خارج المجلة</option>
+          <option value="cover">على الغلاف</option><option value="back">على الغلاف الخلفي</option>
+        </select>
+        <span class="muted" id="count"></span>
+      </div>
+      <div class="bulk" id="bulk" hidden>
+        <span id="bulk-count"></span>
+        <button class="btn sm" type="button" data-bulk="in1">إضافة للمجلة</button>
+        <button class="btn sm" type="button" data-bulk="in0">إزالة من المجلة</button>
+        <select id="bulk-section" aria-label="نقل إلى قسم"></select>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr>
+            <th><input type="checkbox" id="check-all" aria-label="تحديد الكل"></th>
+            <th>المنتج</th><th>القسم</th><th>قبل</th><th>بعد</th><th>الخصم</th>
+            <th>في المجلة</th><th>الغلاف</th><th>الخلفي</th><th></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="empty" id="empty" hidden>لا توجد منتجات مطابقة.</p>
+      </div>
+    </section>
+
+    <!-- sections -->
+    <section data-panel="sections" hidden>
+      <header class="page-head"><h1>أقسام المجلة</h1><button class="btn primary" type="button" id="new-section">+ قسم جديد</button></header>
+      <p class="muted">كل قسم له صفحة (أو أكثر) في المجلة بالترتيب ده. لو المنتجات زادت عن سعة الصفحة، المجلة بتضيف صفحة جديدة للقسم تلقائيًا.</p>
+      <div class="sec-list" id="sec-list"></div>
+    </section>
+
+    <!-- settings -->
+    <section data-panel="settings" hidden>
+      <header class="page-head"><h1>إعدادات المجلة</h1><button class="btn primary" type="submit" form="settings-form">حفظ الإعدادات</button></header>
+      <form id="settings-form" class="settings"></form>
+    </section>
+
+    <!-- preview -->
+    <section data-panel="preview" hidden>
+      <header class="page-head"><h1>معاينة الصفحات</h1><a class="btn" href="/?preview" target="_blank" rel="noopener">فتح بحجم كامل ↗</a></header>
+      <div class="thumbs" id="thumbs"></div>
+    </section>
+  </main>
+</div>
+
+<!-- product dialog -->
+<dialog id="product-dialog" class="dialog">
+  <form method="dialog" id="product-form" class="dialog-body">
+    <header><h2 id="product-title">منتج جديد</h2><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+    <div class="form-grid">
+      <div class="span2 catalog-search">
+        <label for="catalog-q">ابحث في أصناف المخزون بالاسم أو الباركود</label>
+        <input id="catalog-q" type="search" autocomplete="off" placeholder="مثال: أرز بسمتي أو 6281063…" aria-controls="catalog-results">
+        <ul id="catalog-results" class="catalog-results" role="listbox" hidden></ul>
+        <p class="muted small" id="catalog-hint"></p>
+      </div>
+      <label class="span2">اسم المنتج في المجلة<input name="name" required maxlength="200"></label>
+      <input type="hidden" name="barcode">
+      <label>القسم<select name="section_id"></select></label>
+      <label>الوحدة<input name="unit" list="units" value="للحبة"></label>
+      <label>السعر قبل<input name="old_price" type="number" step="0.01" min="0" inputmode="decimal"></label>
+      <label>السعر بعد<input name="new_price" type="number" step="0.01" min="0" required inputmode="decimal"></label>
+      <label>ملصق الحجم (اختياري)<input name="size_label" placeholder="مثال: 5 كجم"></label>
+      <label>ملاحظة (اختياري)<input name="note" placeholder="مثال: حبة لكل عميل"></label>
+      <div class="span2 image-field">
+        <span class="label">صورة المنتج</span>
+        <div class="image-row">
+          <img alt="" class="thumb" data-preview="image">
+          <div class="image-actions">
+            <input type="hidden" name="image">
+            <label class="btn sm">رفع صورة<input type="file" accept="image/*" data-upload="image" hidden></label>
+            <button type="button" class="btn sm ghost" data-gallery>اختيار صورة جاهزة</button>
+            <p class="muted small">يفضّل صورة PNG بخلفية شفافة.</p>
+          </div>
+        </div>
+        <div class="gallery" hidden></div>
+      </div>
+      <fieldset class="span2 checks">
+        <legend>الظهور</legend>
+        <label><input type="checkbox" name="in_magazine" checked> في المجلة</label>
+        <label><input type="checkbox" name="on_cover"> على الغلاف (حتى 5)</label>
+        <label><input type="checkbox" name="on_back"> على الغلاف الخلفي (حتى 5)</label>
+        <label><input type="checkbox" name="highlight"> خلفية ملوّنة مميزة</label>
+      </fieldset>
+      <label>الترتيب<input name="sort" type="number" value="0"></label>
+      <div class="tag-preview" aria-hidden="true"><span class="label">شكل السعر</span><div id="tag-preview"></div></div>
+    </div>
+    <p class="error" id="product-error" role="alert"></p>
+    <footer><button type="button" class="btn danger ghost" id="delete-product">حذف</button><span class="grow"></span><button type="button" class="btn" data-close>إلغاء</button><button class="btn primary" type="submit" value="save">حفظ</button></footer>
+  </form>
+</dialog>
+<datalist id="units"><option value="للحبة"><option value="للكيلو"><option value="للباكت"><option value="للكيس"><option value="للعلبة"><option value="1 باكت"></datalist>
+
+<!-- section dialog -->
+<dialog id="section-dialog" class="dialog">
+  <form method="dialog" id="section-form" class="dialog-body">
+    <header><h2 id="section-title">قسم جديد</h2><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+    <div class="form-grid">
+      <label>اسم القسم<input name="name" required></label>
+      <label>الاسم بالإنجليزي<input name="name_en" dir="ltr"></label>
+      <label>لون الشريط<input name="color" type="color" value="#6FAE2C"></label>
+      <label>لون الكتابة<input name="text_color" type="color" value="#FFFFFF"></label>
+      <label class="span2">شكل الصفحة
+        <select name="layout">
+          <option value="scatter">منتجات متدرجة (مثل المخابز والبهارات) — حتى 16 منتج</option>
+          <option value="tiles">مربعات ملوّنة (مثل الأجبان) — حتى 12 منتج</option>
+          <option value="hero">منتجات كبيرة (مثل اللحوم) — حتى 5 منتجات</option>
+        </select>
+      </label>
+      <label>جملة البانر (اختياري)<input name="banner" placeholder="مثال: إبدأ يومك صح الطازجة"></label>
+      <label>البانر بالإنجليزي<input name="banner_en" dir="ltr"></label>
+      <div class="span2 image-field">
+        <span class="label">أيقونة القسم</span>
+        <div class="image-row">
+          <img alt="" class="thumb round" data-preview="icon">
+          <div class="image-actions"><input type="hidden" name="icon"><label class="btn sm">رفع أيقونة<input type="file" accept="image/*" data-upload="icon" hidden></label><button type="button" class="btn sm ghost" data-gallery>اختيار صورة جاهزة</button></div>
+        </div>
+        <div class="gallery" hidden></div>
+      </div>
+      <label>الترتيب<input name="sort" type="number" value="0"></label>
+      <label class="inline"><input type="checkbox" name="active" checked> القسم ظاهر في المجلة</label>
+    </div>
+    <p class="error" id="section-error" role="alert"></p>
+    <footer><button type="button" class="btn danger ghost" id="delete-section">حذف القسم</button><span class="grow"></span><button type="button" class="btn" data-close>إلغاء</button><button class="btn primary" type="submit" value="save">حفظ</button></footer>
+  </form>
+</dialog>
+
+<!-- import dialog -->
+<dialog id="import-dialog" class="dialog">
+  <form method="dialog" id="import-form" class="dialog-body">
+    <header><h2>استيراد أصناف المخزون</h2><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+    <div class="import-body">
+      <p class="muted">ارفع ملف المخزون (Excel أو CSV) اللي فيه أعمدة: الباركود، رقم الصنف، الاسم، الوحدة، الكمية. الأصناف دي بتتحفظ عشان الموظف يدوّر عليها ويضيفها للمجلة — مش بتظهر في المجلة لوحدها.</p>
+      <label class="btn">اختيار الملف<input type="file" id="import-file" accept=".xlsx,.xlsm,.csv" hidden></label>
+      <div id="import-preview"></div>
+      <label class="inline"><input type="checkbox" id="import-reset" checked> امسح الأصناف القديمة واستبدلها بالملف ده</label>
+      <progress id="import-progress" max="100" value="0" hidden></progress>
+    </div>
+    <p class="error" id="import-error" role="alert"></p>
+    <footer><span class="grow"></span><button type="button" class="btn" data-close>إلغاء</button><button class="btn primary" type="button" id="import-go" disabled>استيراد</button></footer>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="/js/vendor/qrcode.js"></script>
+<script src="/js/render.js"></script>
+<script src="/js/sheet-reader.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

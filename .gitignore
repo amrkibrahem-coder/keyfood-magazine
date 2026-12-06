@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.dev.vars
+*.xlsx
+*.xls
+*.csv
+*.woff
+*.woff2
+*.ttf
+*.otf
+.DS_Store

@@ -1,0 +1,8 @@
+Copyright (c) 2026 amrkibrahem-coder. All rights reserved.
+
+This source code is published for viewing only. No permission is granted to use,
+copy, modify, distribute, or sell this software, in whole or in part, without
+written permission from the copyright holder.
+
+Third-party components keep their own licenses:
+- public/js/vendor/qrcode.js — qrcode-generator by Kazuhiko Arase, MIT License.

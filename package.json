@@ -1,0 +1,16 @@
+{
+  "name": "offers-magazine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "منصة مجلة عروض السوبرماركت — لوحة تحكم عربية ومجلة أونلاين تتحدث تلقائيًا (Cloudflare Workers + D1 + R2)",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "node --check src/worker.js && node --check public/js/render.js && node --check public/js/admin.js && node --check public/js/magazine.js && node --check public/js/sheet-reader.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  },
+  "license": "UNLICENSED"
+}

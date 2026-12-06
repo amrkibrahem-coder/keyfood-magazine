@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مجلة العروض</title>
+<meta name="description" content="مجلة العروض الأسبوعية — أسعار قبل وبعد الخصم">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/magazine.css">
+<style id="font-face"></style>
+</head>
+<body>
+<main class="viewer" aria-live="polite">
+  <div class="stage" id="stage"><p class="loading">جاري تحميل المجلة…</p></div>
+</main>
+<nav class="controls" aria-label="التنقل بين الصفحات">
+  <button type="button" id="next" class="nav-btn" aria-label="الصفحة التالية">‹</button>
+  <span id="counter" class="counter">—</span>
+  <button type="button" id="prev" class="nav-btn" aria-label="الصفحة السابقة">›</button>
+  <button type="button" id="share" class="tool-btn">مشاركة</button>
+  <button type="button" id="print" class="tool-btn">طباعة / PDF</button>
+</nav>
+<div id="print-area" class="print-area" aria-hidden="true"></div>
+<script src="/js/vendor/qrcode.js"></script>
+<script src="/js/render.js"></script>
+<script src="/js/magazine.js"></script>
+</body>
+</html>

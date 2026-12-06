@@ -1,0 +1,40 @@
+:root {
+  --mag-font: 'MagFont', 'Thmanyah', 'Tajawal', system-ui, sans-serif;
+  --bg: #E9EDE3;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); font-family: var(--mag-font); color: #1F2A1C; }
+.viewer { position: fixed; inset: 0 0 64px 0; display: flex; align-items: center; justify-content: center; }
+.stage { position: relative; display: flex; gap: 0; transform-origin: center center; }
+.loading { font-size: 18px; color: #4b5a45; }
+.mag-page {
+  position: relative; width: 600px; height: 848px; overflow: hidden; background: #fff;
+  font-family: var(--mag-font); color: #1F2A1C; direction: rtl; flex: none;
+  box-shadow: 0 10px 30px rgba(31, 42, 28, .18);
+}
+.stage.spread .mag-page:first-child { border-radius: 0 6px 6px 0; }
+.stage.spread .mag-page:last-child { border-radius: 6px 0 0 6px; }
+.stage.single .mag-page { border-radius: 6px; }
+.controls {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: #fff; border-top: 1px solid #d9dfd2; padding: 0 12px;
+}
+.nav-btn, .tool-btn {
+  font-family: inherit; min-height: 44px; border-radius: 12px; border: 1px solid #c9d3bf; background: #fff; color: #1F2A1C; cursor: pointer;
+}
+.nav-btn { min-width: 48px; font-size: 26px; line-height: 1; }
+.tool-btn { padding: 0 14px; font-size: 14px; font-weight: 700; }
+.nav-btn:hover, .tool-btn:hover { background: #f1f5ec; }
+.nav-btn:disabled { opacity: .35; cursor: default; }
+.nav-btn:focus-visible, .tool-btn:focus-visible { outline: 3px solid #6FAE2C; outline-offset: 2px; }
+.counter { min-width: 84px; text-align: center; font-weight: 800; font-size: 15px; }
+.print-area { display: none; }
+@media (max-width: 560px) { .tool-btn { padding: 0 10px; font-size: 13px; } }
+
+@media print {
+  @page { size: 600px 848px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: #fff; }
+  .viewer, .controls { display: none !important; }
+  .print-area { display: block; }
+  .print-area .mag-page { box-shadow: none; border-radius: 0; break-after: page; }
+}
