@@ -14,10 +14,9 @@
       "database_name": "offers-magazine-db"
     }
   ],
-  "r2_buckets": [
+  "kv_namespaces": [
     {
-      "binding": "MEDIA",
-      "bucket_name": "offers-magazine-media"
+      "binding": "MEDIA"
     }
   ],
   "rules": [{ "type": "Text", "globs": ["**/*.sql"], "fallthrough": true }],

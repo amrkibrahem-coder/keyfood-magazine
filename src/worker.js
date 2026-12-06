@@ -318,7 +318,7 @@ async function api(request, env, url) {
 
   // uploads
   if (path === '/api/upload' && method === 'POST') {
-    if (!env.MEDIA) return fail(500, 'مساحة تخزين الصور (R2) غير مربوطة');
+    if (!env.MEDIA) return fail(500, 'مساحة تخزين الصور غير مربوطة');
     const form = await request.formData();
     const file = form.get('file');
     if (!file || typeof file === 'string') return fail(400, 'لم يتم إرسال ملف');
@@ -328,7 +328,7 @@ async function api(request, env, url) {
     if (!ext) return fail(400, 'نوع الملف غير مدعوم (PNG, JPG, WEBP, SVG)');
     if (!IMAGE_TYPES[type]) type = `font/${ext}`;
     const key = `u/${crypto.randomUUID()}.${ext}`;
-    await env.MEDIA.put(key, file.stream(), { httpMetadata: { contentType: type } });
+    await env.MEDIA.put(key, await file.arrayBuffer(), { metadata: { type } });
     return json({ url: `/media/${key}` }, 201);
   }
 
@@ -349,13 +349,11 @@ async function media(request, env, url) {
   if (!env.MEDIA) return new Response('Not found', { status: 404 });
   const key = decodeURIComponent(url.pathname.slice('/media/'.length));
   if (!/^u\/[0-9a-f-]{36}\.[a-z0-9]{2,5}$/.test(key)) return new Response('Not found', { status: 404 });
-  const obj = await env.MEDIA.get(key);
-  if (!obj) return new Response('Not found', { status: 404 });
-  const headers = new Headers();
-  obj.writeHttpMetadata(headers);
-  headers.set('etag', obj.httpEtag);
+  const { value, metadata } = await env.MEDIA.getWithMetadata(key, { type: 'stream', cacheTtl: 86400 });
+  if (!value) return new Response('Not found', { status: 404 });
+  const headers = new Headers({ 'content-type': metadata?.type || 'application/octet-stream' });
   headers.set('cache-control', 'public, max-age=31536000, immutable');
   headers.set('x-content-type-options', 'nosniff');
   if (key.endsWith('.svg')) headers.set('content-security-policy', "default-src 'none'; style-src 'unsafe-inline'; sandbox");
-  return new Response(obj.body, { headers });
+  return new Response(value, { headers });
 }

@@ -18,7 +18,7 @@
 |---|---|
 | السيرفر | Cloudflare Workers (`src/worker.js`) |
 | قاعدة البيانات | Cloudflare D1 (SQLite)، الجداول بتتعمل لوحدها أول تشغيل من `schema/` |
-| الصور والملفات | Cloudflare R2 |
+| الصور والملفات | Cloudflare Workers KV |
 | الواجهة | HTML و CSS و JavaScript من غير أي framework (`public/`) |
 
 مفيش build ولا مكتبات في الواجهة. رمز الـ QR من مكتبة `qrcode-generator` (MIT) موجودة في `public/js/vendor`.
@@ -36,7 +36,7 @@ npm run dev                        # افتح http://localhost:8787 و http://lo
 ### الطريقة الأسهل: ربط الريبو من لوحة Cloudflare
 
 1. ادخل [dash.cloudflare.com](https://dash.cloudflare.com)، وبعدين **Workers & Pages** ← **Create** ← **Import a repository**، واختار الريبو ده.
-2. سيب أمر النشر `npx wrangler deploy` زي ما هو. Cloudflare هيعمل قاعدة البيانات (D1) ومساحة الصور (R2) لوحده أول مرة.
+2. سيب أمر النشر `npx wrangler deploy` زي ما هو. Cloudflare هيعمل قاعدة البيانات (D1) ومساحة الصور (KV) لوحده أول مرة.
 3. بعد أول نشر، ادخل على الـ Worker ← **Settings** ← **Variables and Secrets**، وضيف:
    - `ADMIN_PASSWORD`: كلمة سر لوحة التحكم.
    - `SESSION_SECRET`: أي نص عشوائي طويل.
